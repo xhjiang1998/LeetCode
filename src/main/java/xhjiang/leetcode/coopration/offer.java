@@ -1,13 +1,13 @@
 package xhjiang.leetcode.coopration;
 
 /**
- * @description: 滴滴
+ * @description: offer之题
  * @author: xhjiang
  * @date: 2025/5/6 20:56
  *
  *
  */
-public class didi {
+public class two_sum {
     public static int[] twoSum(int[] nums,int target) {
         int left=0;
         int right=nums.length-1;
