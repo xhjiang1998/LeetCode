@@ -7,7 +7,8 @@ import java.util.List;
 
 /**
  * @description: 三数之和，题目中给了两个解法，分别是
- * 先快速排序+双指针：
+ * 先快速排序+双指针：先快排，然后for循环，定死一个值，双指针往这个值近逼
+ * hashSet表：不快排，两层for循环，第一层定死一个hashSet和一个元素，两数之和等于这个元素，然后进行二层for循环
  *
  * @author: xhjiang
  * @date: 2025/2/12 10:10
