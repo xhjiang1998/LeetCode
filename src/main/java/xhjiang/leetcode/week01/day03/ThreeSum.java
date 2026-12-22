@@ -1,9 +1,6 @@
 package xhjiang.leetcode.week01.day03;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
+import java.util.*;
 
 /**
  * @description: 三数之和，题目中给了两个解法，分别是
@@ -115,7 +112,9 @@ public class ThreeSum {
         ThreeSum demo = new ThreeSum();
         int[] nums = {-1, 0, 1, 2, -1, -4};
         List<List<Integer>> lists = demo.threeSum(nums);
+        List<List<Integer>> hashSet = demo.hashTable(nums);
         System.out.println(lists);
+        System.out.println(hashSet);
     }
 
     /**
@@ -125,7 +124,7 @@ public class ThreeSum {
       */
 
     private List<List<Integer>> hashTable(int nums[]){
-        List<List<Integer>> result = new ArrayList<>();
+        Set<List<Integer>> result = new HashSet<>();
         for (int i =0;i < nums.length -2 ;i++){
             // 初始化hashSet，每轮一个定死的i，一个新的hashset
             HashSet<Integer> hashSet = new HashSet<>();
@@ -139,12 +138,14 @@ public class ThreeSum {
                     List<Integer> res = Arrays.asList(
                             nums[i],nums[j],implement
                     );
+                    // 先对List内部元素排序，然后放进Set，不然Set里会重复
+                    Collections.sort(res);
                     result.add(res);
                 }
                 // 没有出现过，正常把j元素值放进set
                 hashSet.add(nums[j]);
             }
         }
-        return result;
+        return new ArrayList<>(result);
     }
 }
